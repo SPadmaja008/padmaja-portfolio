@@ -22,6 +22,9 @@
   --glass-bg: rgba(34, 43, 57, 0.55);
   --glass-border: rgba(57, 67, 84, 0.6);
   --input-bg: rgba(16, 20, 27, 0.6);
+  --doc-card-bg: #222B39;
+  --doc-card-border: #394354;
+  --doc-desc: #B7C2D2;
 }
 
 [data-theme='light'] {
@@ -38,6 +41,9 @@
   --glass-bg: rgba(255, 255, 255, 0.75);
   --glass-border: rgba(213, 220, 230, 0.9);
   --input-bg: #ffffff;
+  --doc-card-bg: #FFFFFF;
+  --doc-card-border: #E5E5E5;
+  --doc-desc: #555555;
 }
 
 @layer base {
@@ -100,6 +106,35 @@
     color: var(--text);
   }
   .field::placeholder { color: var(--text-muted); }
+
+  /* Document cards: theme-aware background/border, readable title & description */
+  .doc-card {
+    background-color: var(--doc-card-bg);
+    border: 1px solid var(--doc-card-border);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .doc-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  }
+  .doc-card-title { color: var(--text); }
+  .doc-card-desc { color: var(--doc-desc); }
+
+  /* View action: clear accent-colored clickable button with subtle hover */
+  .doc-view {
+    color: var(--accent);
+    background-color: transparent;
+    border: 1px solid var(--accent);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .doc-view:hover:not(:disabled) {
+    background-color: var(--accent);
+    color: #ffffff;
+  }
+  .doc-view:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
   .gradient-text {
     background-image: linear-gradient(to right, var(--accent), #818cf8);
     -webkit-background-clip: text;

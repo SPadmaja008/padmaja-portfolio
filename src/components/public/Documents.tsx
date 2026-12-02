@@ -115,10 +115,10 @@ export function Documents({ documents }: DocumentsProps) {
                   <p className="text-sm text-theme-muted italic">No documents uploaded yet.</p>
                 )}
                 {items.map(doc => (
-                  <div key={doc.id} className="rounded-lg bg-slate-900/50 p-3 border border-white/5">
-                    <p className="text-sm font-medium text-theme-primary truncate">{doc.title}</p>
+                  <div key={doc.id} className="doc-card rounded-lg p-3">
+                    <p className="doc-card-title text-sm font-medium truncate">{doc.title}</p>
                     {doc.description && (
-                      <p className="text-xs text-theme-muted mt-0.5 line-clamp-2">{doc.description}</p>
+                      <p className="doc-card-desc text-xs mt-0.5 line-clamp-2">{doc.description}</p>
                     )}
                     <div className="flex flex-wrap items-center gap-2 mt-1.5 text-xs text-theme-muted">
                       {doc.file_date && <span>{doc.file_date}</span>}
@@ -130,7 +130,7 @@ export function Documents({ documents }: DocumentsProps) {
                       <button
                         onClick={() => setPreview(doc)}
                         disabled={!doc.file_url}
-                        className="flex items-center gap-1 text-xs px-2.5 py-1 rounded-md bg-white/5 hover:bg-white/15 text-theme-secondary disabled:opacity-30 transition"
+                        className="doc-view flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-md"
                       >
                         <Eye size={12} /> View
                       </button>

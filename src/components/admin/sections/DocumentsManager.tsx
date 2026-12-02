@@ -184,12 +184,12 @@ export function DocumentsManager() {
               <h3 className="text-sm font-bold text-blue-400 uppercase tracking-wide mb-3">{cat}</h3>
               <div className="space-y-2">
                 {catItems.map(d => (
-                  <div key={d.id} className="rounded-lg bg-slate-900/50 p-3 border border-white/5 group">
+                  <div key={d.id} className="doc-card rounded-lg p-3 group">
                     <div className="flex items-start gap-2">
                       {d.file_url ? (d.file_type === 'image' ? <ImageIcon size={16} className="text-blue-400 mt-0.5" /> : <FileText size={16} className="text-blue-400 mt-0.5" />) : <FileText size={16} className="text-slate-600 mt-0.5" />}
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium text-slate-200 truncate">{d.title}</p>
-                        <p className="text-xs text-slate-500">
+                        <p className="doc-card-title text-sm font-medium truncate">{d.title}</p>
+                        <p className="doc-card-desc text-xs">
                           {d.file_date && <span>{d.file_date}</span>}
                           {d.file_date && d.file_url && <span> · </span>}
                           {d.file_url && formatBytes(d.file_size) && <span>{formatBytes(d.file_size)}</span>}
@@ -198,7 +198,7 @@ export function DocumentsManager() {
                       </div>
                     </div>
                     <div className="flex flex-wrap gap-1 mt-2">
-                      {d.file_url && <button onClick={() => setPreview(d)} className="flex items-center gap-1 px-2 py-1 rounded text-xs glass hover:bg-white/15 text-white"><Eye size={11} /> View</button>}
+                      {d.file_url && <button onClick={() => setPreview(d)} className="doc-view flex items-center gap-1 px-2 py-1 rounded text-xs font-medium"><Eye size={11} /> View</button>}
                       {d.file_url && <a href={d.file_url} download className="flex items-center gap-1 px-2 py-1 rounded text-xs glass hover:bg-white/15 text-white"><Download size={11} /> Download</a>}
                       <button onClick={() => openEdit(d)} className="flex items-center gap-1 px-2 py-1 rounded text-xs glass hover:bg-white/15 text-white"><Pencil size={11} /> Edit</button>
                       {d.file_url && <button onClick={() => removeFileOnly(d)} className="flex items-center gap-1 px-2 py-1 rounded text-xs bg-amber-600/15 hover:bg-amber-600/30 text-amber-400"><Trash2 size={11} /> Remove File</button>}
@@ -210,7 +210,7 @@ export function DocumentsManager() {
             </div>
           );
         })}
-        {items.length === 0 && <p className="text-slate-500 col-span-full text-center py-8">No documents uploaded yet.</p>}
+        {items.length === 0 && <p className="text-theme-muted col-span-full text-center py-8">No documents uploaded yet.</p>}
       </div>
 
       <Modal open={creating || !!editing} onClose={() => { setCreating(false); setEditing(null); }} title={editing ? 'Edit Document' : 'Add Document'} maxWidth="max-w-2xl">
