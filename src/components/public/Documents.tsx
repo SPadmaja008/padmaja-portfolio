@@ -51,13 +51,13 @@ export function Documents({ documents }: DocumentsProps) {
               <FileText size={28} className="text-white" />
             </div>
             <div className="flex-1 min-w-0">
-              <h3 className="text-xl font-bold text-white mb-1">
+              <h3 className="text-xl font-bold text-theme-primary mb-1">
                 {resume?.title ?? 'My Resume'}
               </h3>
-              <p className="text-sm text-slate-400 mb-2">
+              <p className="text-sm text-theme-secondary mb-2">
                 {resume?.description || 'Download my latest resume in PDF format.'}
               </p>
-              <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
+              <div className="flex flex-wrap items-center gap-3 text-xs text-theme-muted">
                 {resume?.file_date && <span>{resume.file_date}</span>}
                 {resume?.file_url && formatBytes(resume.file_size) && (
                   <span>· {formatBytes(resume.file_size)}</span>
@@ -70,7 +70,7 @@ export function Documents({ documents }: DocumentsProps) {
                 <>
                   <button
                     onClick={() => setPreview(resume)}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium glass hover:bg-white/15 text-white transition"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium glass hover:bg-white/15 text-theme-primary transition"
                   >
                     <Eye size={15} /> View
                   </button>
@@ -83,7 +83,7 @@ export function Documents({ documents }: DocumentsProps) {
                   </a>
                 </>
               ) : (
-                <span className="text-sm text-slate-600 italic py-2">Resume coming soon</span>
+                <span className="text-sm text-theme-muted italic py-2">Resume coming soon</span>
               )}
             </div>
           </div>
@@ -107,20 +107,20 @@ export function Documents({ documents }: DocumentsProps) {
               <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${card.color} flex items-center justify-center mb-4 group-hover:scale-110 transition`}>
                 <Icon size={24} className="text-white" />
               </div>
-              <h3 className="text-lg font-bold text-white mb-1">{card.title}</h3>
-              <p className="text-xs text-slate-500 mb-3">{items.length} document{items.length !== 1 ? 's' : ''}</p>
+              <h3 className="text-lg font-bold text-theme-primary mb-1">{card.title}</h3>
+              <p className="text-xs text-theme-muted mb-3">{items.length} document{items.length !== 1 ? 's' : ''}</p>
 
               <div className="space-y-2">
                 {items.length === 0 && (
-                  <p className="text-sm text-slate-500 italic">No documents uploaded yet.</p>
+                  <p className="text-sm text-theme-muted italic">No documents uploaded yet.</p>
                 )}
                 {items.map(doc => (
                   <div key={doc.id} className="rounded-lg bg-slate-900/50 p-3 border border-white/5">
-                    <p className="text-sm font-medium text-slate-200 truncate">{doc.title}</p>
+                    <p className="text-sm font-medium text-theme-primary truncate">{doc.title}</p>
                     {doc.description && (
-                      <p className="text-xs text-slate-500 mt-0.5 line-clamp-2">{doc.description}</p>
+                      <p className="text-xs text-theme-muted mt-0.5 line-clamp-2">{doc.description}</p>
                     )}
-                    <div className="flex flex-wrap items-center gap-2 mt-1.5 text-xs text-slate-600">
+                    <div className="flex flex-wrap items-center gap-2 mt-1.5 text-xs text-theme-muted">
                       {doc.file_date && <span>{doc.file_date}</span>}
                       {doc.file_url && formatBytes(doc.file_size) && (
                         <span>· {formatBytes(doc.file_size)}</span>
@@ -130,7 +130,7 @@ export function Documents({ documents }: DocumentsProps) {
                       <button
                         onClick={() => setPreview(doc)}
                         disabled={!doc.file_url}
-                        className="flex items-center gap-1 text-xs px-2.5 py-1 rounded-md bg-white/5 hover:bg-white/15 text-slate-300 disabled:opacity-30 transition"
+                        className="flex items-center gap-1 text-xs px-2.5 py-1 rounded-md bg-white/5 hover:bg-white/15 text-theme-secondary disabled:opacity-30 transition"
                       >
                         <Eye size={12} /> View
                       </button>
@@ -138,7 +138,7 @@ export function Documents({ documents }: DocumentsProps) {
                         <a
                           href={doc.file_url}
                           download
-                          className="flex items-center gap-1 text-xs px-2.5 py-1 rounded-md bg-white/5 hover:bg-white/15 text-slate-300 transition"
+                          className="flex items-center gap-1 text-xs px-2.5 py-1 rounded-md bg-white/5 hover:bg-white/15 text-theme-secondary transition"
                         >
                           <Download size={12} /> Download
                         </a>
@@ -163,7 +163,7 @@ function DocumentPreview({ doc, onClose }: { doc: DocumentItem | null; onClose: 
     <Modal open={!!doc} onClose={onClose} title={doc.title} maxWidth="max-w-3xl">
       {doc.file_url ? (
         <div>
-          {doc.description && <p className="text-sm text-slate-400 mb-3">{doc.description}</p>}
+          {doc.description && <p className="text-sm text-theme-secondary mb-3">{doc.description}</p>}
           {doc.file_type === 'pdf' ? (
             <iframe src={doc.file_url} className="w-full h-[60vh] rounded-lg" title={doc.title} />
           ) : (
@@ -181,9 +181,9 @@ function DocumentPreview({ doc, onClose }: { doc: DocumentItem | null; onClose: 
         </div>
       ) : (
         <div className="text-center py-12">
-          <Upload size={40} className="mx-auto text-slate-600 mb-3" />
-          <p className="text-slate-400">No file uploaded for this document yet.</p>
-          <p className="text-sm text-slate-600 mt-1">The owner can upload it from the admin dashboard.</p>
+          <Upload size={40} className="mx-auto text-theme-muted mb-3" />
+          <p className="text-theme-secondary">No file uploaded for this document yet.</p>
+          <p className="text-sm text-theme-muted mt-1">The owner can upload it from the admin dashboard.</p>
         </div>
       )}
     </Modal>

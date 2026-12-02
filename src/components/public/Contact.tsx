@@ -54,27 +54,27 @@ export function Contact({ profile }: ContactProps) {
           viewport={{ once: true }}
           className="glass rounded-2xl p-6 md:p-8 space-y-4"
         >
-          <h3 className="text-xl font-bold text-white mb-2">Connect with me</h3>
+          <h3 className="text-xl font-bold text-theme-primary mb-2">Connect with me</h3>
           {profile?.email && (
             <a href={`mailto:${profile.email}`} className="flex items-center gap-3 p-3 rounded-xl bg-slate-900/40 hover:bg-white/10 transition group">
               <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-500 flex items-center justify-center"><Mail size={18} className="text-white" /></div>
-              <div><p className="text-xs text-slate-500">Email</p><p className="text-sm text-white">{profile.email}</p></div>
+              <div><p className="text-xs text-theme-muted">Email</p><p className="text-sm text-theme-primary">{profile.email}</p></div>
             </a>
           )}
           {profile?.linkedin_url && (
             <a href={profile.linkedin_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 p-3 rounded-xl bg-slate-900/40 hover:bg-white/10 transition">
               <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-600 to-sky-500 flex items-center justify-center"><Linkedin size={18} className="text-white" /></div>
-              <div><p className="text-xs text-slate-500">LinkedIn</p><p className="text-sm text-white truncate">{profile.linkedin_url}</p></div>
+              <div><p className="text-xs text-theme-muted">LinkedIn</p><p className="text-sm text-theme-primary truncate">{profile.linkedin_url}</p></div>
             </a>
           )}
           {profile?.github_url && (
             <a href={profile.github_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 p-3 rounded-xl bg-slate-900/40 hover:bg-white/10 transition">
               <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-slate-700 to-slate-900 flex items-center justify-center"><Github size={18} className="text-white" /></div>
-              <div><p className="text-xs text-slate-500">GitHub</p><p className="text-sm text-white truncate">{profile.github_url}</p></div>
+              <div><p className="text-xs text-theme-muted">GitHub</p><p className="text-sm text-theme-primary truncate">{profile.github_url}</p></div>
             </a>
           )}
           {!profile?.email && !profile?.linkedin_url && (
-            <p className="text-sm text-slate-500">Contact links will appear here once the owner sets them up.</p>
+            <p className="text-sm text-theme-muted">Contact links will appear here once the owner sets them up.</p>
           )}
         </motion.div>
 

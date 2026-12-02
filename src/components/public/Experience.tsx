@@ -46,22 +46,22 @@ export function ExperienceTimeline({ experience }: ExperienceProps) {
                     <div className="flex items-start justify-between gap-3 mb-2">
                       <div>
                         <span className="text-xs font-semibold uppercase tracking-wide text-blue-400 capitalize">{exp.type}</span>
-                        <h3 className="text-lg font-bold text-white mt-0.5">{exp.title}</h3>
+                        <h3 className="text-lg font-bold text-theme-primary mt-0.5">{exp.title}</h3>
                       </div>
                     </div>
-                    <p className="text-slate-300 text-sm flex items-center gap-1.5 mb-1">
+                    <p className="text-theme-primary text-sm flex items-center gap-1.5 mb-1">
                       <MapPin size={13} /> {exp.organization}
                     </p>
                     {exp.duration && (
-                      <p className="text-slate-500 text-sm flex items-center gap-1.5 mb-2">
+                      <p className="text-theme-muted text-sm flex items-center gap-1.5 mb-2">
                         <Calendar size={13} /> {exp.duration}
                       </p>
                     )}
-                    {exp.description && <p className="text-slate-400 text-sm leading-relaxed mb-2">{exp.description}</p>}
+                    {exp.description && <p className="text-theme-secondary text-sm leading-relaxed mb-2">{exp.description}</p>}
                     {exp.technologies?.length > 0 && (
                       <div className="flex flex-wrap gap-1.5 mb-2">
                         {exp.technologies.map((t, i) => (
-                          <span key={i} className="px-2 py-0.5 rounded text-xs bg-white/5 text-slate-400 border border-white/10">{t}</span>
+                          <span key={i} className="px-2 py-0.5 rounded text-xs bg-white/5 text-theme-secondary border border-theme">{t}</span>
                         ))}
                       </div>
                     )}

@@ -136,8 +136,8 @@ function DemoModal({ project, onClose }: { project: Project | null; onClose: () 
         )}
         {project.demo_url && !embed && (
           <div className="flex flex-col items-center justify-center py-12">
-            <PlayCircle size={48} className="text-slate-600 mb-3" />
-            <p className="text-slate-400 mb-4">This demo opens in a new tab.</p>
+            <PlayCircle size={48} className="text-theme-muted mb-3" />
+            <p className="text-theme-secondary mb-4">This demo opens in a new tab.</p>
             <a href={project.demo_url} target="_blank" rel="noopener noreferrer">
               <Button><PlayCircle size={16} /> Open Demo</Button>
             </a>

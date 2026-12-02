@@ -30,13 +30,13 @@ export function Platforms({ platforms }: PlatformsProps) {
               <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-500 flex items-center justify-center mb-3 group-hover:scale-110 transition">
                 <Github size={28} className="text-white" />
               </div>
-              <h3 className="text-lg font-bold text-white">{plat.name}</h3>
+              <h3 className="text-lg font-bold text-theme-primary">{plat.name}</h3>
               {hasUrl ? (
                 <span className="text-sm text-blue-400 mt-1 inline-flex items-center gap-1">
                   View Profile <ExternalLink size={12} />
                 </span>
               ) : (
-                <span className="text-sm text-slate-500 mt-1 inline-flex items-center gap-1">
+                <span className="text-sm text-theme-muted mt-1 inline-flex items-center gap-1">
                   <Code2 size={12} /> Profile URL not set
                 </span>
               )}

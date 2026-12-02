@@ -66,7 +66,7 @@ export function AdminDashboard() {
       }`}>
         <div className="p-5 flex items-center justify-between border-b border-white/10">
           <span className="text-lg font-bold gradient-text">Admin Panel</span>
-          <button onClick={() => setSidebarOpen(false)} className="lg:hidden text-slate-400"><X size={20} /></button>
+          <button onClick={() => setSidebarOpen(false)} className="lg:hidden text-theme-secondary"><X size={20} /></button>
         </div>
         <nav className="p-3 space-y-1 overflow-y-auto h-[calc(100vh-160px)]">
           {NAV.map(item => {
@@ -78,7 +78,7 @@ export function AdminDashboard() {
                 className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition ${
                   active === item.id
                     ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white'
-                    : 'text-slate-400 hover:text-white hover:bg-white/5'
+                    : 'text-theme-secondary hover:text-theme-primary hover:bg-white/5'
                 }`}
               >
                 <Icon size={18} /> {item.label}
@@ -87,7 +87,7 @@ export function AdminDashboard() {
           })}
         </nav>
         <div className="absolute bottom-0 left-0 right-0 p-3 border-t border-white/10 space-y-1">
-          <a href="#/" className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-white hover:bg-white/5 transition">
+          <a href="#/" className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-theme-secondary hover:text-theme-primary hover:bg-white/5 transition">
             <ExternalLink size={18} /> View Site
           </a>
           <button onClick={handleSignOut} className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-red-400 hover:bg-red-600/15 transition">
@@ -102,8 +102,8 @@ export function AdminDashboard() {
       {/* Main content */}
       <div className="flex-1 min-w-0">
         <header className="sticky top-0 z-20 glass border-b border-white/10 px-4 py-3 flex items-center gap-3 lg:hidden">
-          <button onClick={() => setSidebarOpen(true)} className="text-slate-300"><Menu size={22} /></button>
-          <span className="font-bold text-white">Admin Panel</span>
+          <button onClick={() => setSidebarOpen(true)} className="text-theme-secondary"><Menu size={22} /></button>
+          <span className="font-bold text-theme-primary">Admin Panel</span>
         </header>
         <main className="p-4 md:p-6 lg:p-8">
           <AnimatePresence mode="wait">

@@ -95,14 +95,14 @@ export function FileUpload({
       />
       <label
         htmlFor={inputId}
-        className="w-full px-4 py-3 rounded-xl border-2 border-dashed border-white/15 hover:border-blue-500/50 text-slate-400 hover:text-white transition flex items-center justify-center gap-2 text-sm cursor-pointer"
+        className="w-full px-4 py-3 rounded-xl border-2 border-dashed border-white/15 hover:border-blue-500/50 text-theme-secondary hover:text-theme-primary transition flex items-center justify-center gap-2 text-sm cursor-pointer"
       >
         {loading ? <Loader2 size={18} className="animate-spin" /> : <Upload size={18} />}
         {loading ? `Uploading... ${progress}%` : label}
       </label>
 
       {helperText && !loading && !error && !success && (
-        <p className="text-xs text-slate-500 mt-1.5">{helperText}</p>
+        <p className="text-xs text-theme-muted mt-1.5">{helperText}</p>
       )}
 
       {loading && (
@@ -113,7 +113,7 @@ export function FileUpload({
               style={{ width: `${progress}%` }}
             />
           </div>
-          <p className="text-xs text-slate-400 mt-1">{progress}% uploaded</p>
+          <p className="text-xs text-theme-secondary mt-1">{progress}% uploaded</p>
         </div>
       )}
 
@@ -130,7 +130,7 @@ export function FileUpload({
       )}
 
       {currentUrl && !loading && (
-        <div className="mt-2 flex items-center gap-1.5 text-xs text-slate-500">
+        <div className="mt-2 flex items-center gap-1.5 text-xs text-theme-muted">
           {accept.includes('image') ? <ImageIcon size={12} /> : <FileText size={12} />}
           <span>A file is currently attached.</span>
         </div>

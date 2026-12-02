@@ -29,9 +29,10 @@
   --bg-deep: #e8ecf3;
   --card: #ffffff;
   --card-hover: #f0f4f9;
-  --text: #16212f;
-  --text-secondary: #3d4a5c;
-  --text-muted: #64748b;
+  /* Text colors per spec: headings #111111, body #222222, secondary #444444 */
+  --text: #111111;
+  --text-secondary: #222222;
+  --text-muted: #444444;
   --accent: #0284c7;
   --border: #d5dce6;
   --glass-bg: rgba(255, 255, 255, 0.75);
@@ -64,6 +65,14 @@
   .text-accent { color: var(--accent); }
   .bg-accent { background-color: var(--accent); }
   .border-theme { border-color: var(--border); }
+
+  /* Map legacy hardcoded grey-scale text utilities to theme colors so both themes stay readable.
+     Dark theme variables produce the same appearance as before. */
+  .text-slate-200 { color: var(--text); }
+  .text-slate-300 { color: var(--text-secondary); }
+  .text-slate-400 { color: var(--text-secondary); }
+  .text-slate-500 { color: var(--text-muted); }
+  .text-slate-600 { color: var(--text-muted); }
 
   .glass {
     background-color: var(--glass-bg);

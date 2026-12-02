@@ -49,7 +49,7 @@ export function Hero({ profile, resumeUrl }: HeroProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="text-4xl md:text-6xl font-bold text-white mb-4"
+            className="text-4xl md:text-6xl font-bold text-theme-primary mb-4"
           >
             Hi, I'm <span className="gradient-text">{name}</span>
           </motion.h1>

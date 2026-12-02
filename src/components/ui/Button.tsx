@@ -10,8 +10,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ variant = 'primary', size = 'md', className = '', children, ...props }, ref) => {
     const variants = {
       primary: 'bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-lg shadow-blue-600/25',
-      secondary: 'glass hover:bg-white/10 text-white',
-      ghost: 'hover:bg-white/10 text-slate-300 hover:text-white',
+      secondary: 'glass hover:bg-white/10 text-theme-primary',
+      ghost: 'hover:bg-white/10 text-theme-secondary hover:text-theme-primary',
       danger: 'bg-red-600/90 hover:bg-red-500 text-white',
     };
     const sizes = {
