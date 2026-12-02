@@ -25,7 +25,7 @@ export function ConfirmDialog({ open, title = 'Confirm Delete', message, onConfi
         <div className="w-10 h-10 rounded-xl bg-red-600/20 flex items-center justify-center shrink-0">
           <AlertTriangle size={20} className="text-red-400" />
         </div>
-        <p className="text-slate-300 text-sm">{message}</p>
+        <p className="text-theme-secondary text-sm">{message}</p>
       </div>
       <div className="flex gap-3 justify-end">
         <Button variant="ghost" onClick={onCancel}>Cancel</Button>

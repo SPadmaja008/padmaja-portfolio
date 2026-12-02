@@ -24,7 +24,7 @@ export function Skills({ skills }: SkillsProps) {
               transition={{ delay: ci * 0.1 }}
               className="glass rounded-2xl p-6"
             >
-              <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
+              <h3 className="text-lg font-bold text-theme-primary mb-4 flex items-center gap-2">
                 <span className="w-1.5 h-6 rounded-full bg-gradient-to-b from-blue-500 to-indigo-500" />
                 {cat}
               </h3>
@@ -34,7 +34,7 @@ export function Skills({ skills }: SkillsProps) {
                   return (
                     <span
                       key={skill.id}
-                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900/50 border border-white/10 text-slate-200 text-sm hover:border-blue-500/40 hover:bg-blue-600/10 transition group"
+                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl surface-deep text-theme-secondary text-sm hover:border-accent/40 hover:bg-blue-600/10 transition group"
                     >
                       <Icon size={16} className="text-blue-400 group-hover:scale-110 transition" />
                       {skill.name}

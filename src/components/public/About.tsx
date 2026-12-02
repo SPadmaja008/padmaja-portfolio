@@ -20,10 +20,10 @@ export function About({ profile, experience }: AboutProps) {
           viewport={{ once: true }}
           className="lg:col-span-2 glass rounded-2xl p-6 md:p-8"
         >
-          <p className="text-slate-300 leading-relaxed text-base md:text-lg mb-4">
+          <p className="text-theme-secondary leading-relaxed text-base md:text-lg mb-4">
             I'm an Information Technology student at St. Joseph's College of Engineering with a strong interest in software development, web technologies, database management and problem-solving.
           </p>
-          <p className="text-slate-400 leading-relaxed">
+          <p className="text-theme-secondary leading-relaxed">
             I enjoy building practical applications, learning new technologies and contributing to open-source projects. I continuously work on improving my technical knowledge through projects, coding practice and real-world development experiences.
           </p>
         </motion.div>
@@ -38,20 +38,20 @@ export function About({ profile, experience }: AboutProps) {
             <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-500 flex items-center justify-center">
               <GraduationCap size={22} className="text-white" />
             </div>
-            <h3 className="text-lg font-bold text-white">Education</h3>
+            <h3 className="text-lg font-bold text-theme-primary">Education</h3>
           </div>
           {edu ? (
             <div>
-              <p className="text-white font-semibold">{edu.title}</p>
-              <p className="text-slate-400 text-sm mt-1 flex items-center gap-1.5">
+              <p className="text-theme-primary font-semibold">{edu.title}</p>
+              <p className="text-theme-secondary text-sm mt-1 flex items-center gap-1.5">
                 <MapPin size={14} /> {edu.organization}
               </p>
-              <p className="text-slate-500 text-sm mt-1 flex items-center gap-1.5">
+              <p className="text-theme-muted text-sm mt-1 flex items-center gap-1.5">
                 <Calendar size={14} /> {edu.duration}
               </p>
             </div>
           ) : (
-            <p className="text-slate-500 text-sm">Education details not available.</p>
+            <p className="text-theme-muted text-sm">Education details not available.</p>
           )}
         </motion.div>
       </div>

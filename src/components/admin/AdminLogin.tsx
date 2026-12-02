@@ -20,7 +20,9 @@ export function AdminLogin() {
     if (error) {
       setError(error.message);
       setLoading(false);
+      return;
     }
+    window.location.hash = '#/admin/dashboard';
   };
 
   return (

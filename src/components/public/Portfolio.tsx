@@ -18,17 +18,17 @@ export function Portfolio() {
 
   if (data.loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-950">
+      <div className="min-h-screen flex items-center justify-center bg-theme">
         <div className="text-center">
-          <div className="w-12 h-12 mx-auto rounded-full border-2 border-blue-500 border-t-transparent animate-spin mb-3" />
-          <p className="text-slate-400 text-sm">Loading portfolio...</p>
+          <div className="w-12 h-12 mx-auto rounded-full border-2 border-accent border-t-transparent animate-spin mb-3" />
+          <p className="text-theme-secondary text-sm">Loading portfolio...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-slate-950">
+    <div className="min-h-screen bg-theme transition-theme">
       <Navbar />
       <Hero profile={data.profile} resumeUrl={resumeUrl} />
       <Documents documents={data.documents} />

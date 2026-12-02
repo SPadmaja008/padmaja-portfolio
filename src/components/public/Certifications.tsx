@@ -25,33 +25,33 @@ export function Certifications({ certificates }: CertificationsProps) {
             transition={{ delay: idx * 0.08 }}
             className="glass rounded-2xl overflow-hidden group hover:bg-white/10 transition"
           >
-            <div className="relative h-36 bg-slate-900 flex items-center justify-center overflow-hidden">
+            <div className="relative h-36 surface-deep flex items-center justify-center overflow-hidden">
               {cert.file_url ? (
                 cert.file_type === 'image' ? (
                   <img src={cert.file_url} alt={cert.title} className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
                 ) : (
-                  <div className="flex flex-col items-center text-slate-600">
+                  <div className="flex flex-col items-center text-theme-muted">
                     <FileText size={40} />
                     <span className="text-xs mt-1">PDF Certificate</span>
                   </div>
                 )
               ) : (
-                <div className="flex flex-col items-center text-slate-600">
+                <div className="flex flex-col items-center text-theme-muted">
                   <Award size={40} />
                   <span className="text-xs mt-1">No file uploaded</span>
                 </div>
               )}
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
             </div>
             <div className="p-5">
               <span className="text-xs font-semibold text-blue-400 uppercase tracking-wide">{cert.organization}</span>
-              <h3 className="text-base font-bold text-white mt-1 mb-1">{cert.title}</h3>
-              {cert.completion_date && <p className="text-sm text-slate-500 mb-3">{cert.completion_date}</p>}
+              <h3 className="text-base font-bold text-theme-primary mt-1 mb-1">{cert.title}</h3>
+              {cert.completion_date && <p className="text-sm text-theme-muted mb-3">{cert.completion_date}</p>}
               <div className="flex flex-wrap gap-2">
                 <button
                   onClick={() => setPreview(cert)}
                   disabled={!cert.file_url}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium glass hover:bg-white/15 text-white disabled:opacity-30 transition"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium glass hover:bg-white/15 text-theme-primary disabled:opacity-30 transition"
                 >
                   <Eye size={13} /> View
                 </button>
@@ -59,7 +59,7 @@ export function Certifications({ certificates }: CertificationsProps) {
                   <a
                     href={cert.file_url}
                     download
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium glass hover:bg-white/15 text-white transition"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium glass hover:bg-white/15 text-theme-primary transition"
                   >
                     <Download size={13} /> Download
                   </a>
@@ -97,8 +97,8 @@ export function Certifications({ certificates }: CertificationsProps) {
           </div>
         ) : (
           <div className="text-center py-12">
-            <ImageIcon size={40} className="mx-auto text-slate-600 mb-3" />
-            <p className="text-slate-400">No file uploaded for this certificate yet.</p>
+            <ImageIcon size={40} className="mx-auto text-theme-muted mb-3" />
+            <p className="text-theme-secondary">No file uploaded for this certificate yet.</p>
           </div>
         )}
       </Modal>

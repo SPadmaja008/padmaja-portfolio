@@ -38,6 +38,11 @@ export function AdminDashboard() {
   const [active, setActive] = useState<SectionId>('overview');
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
+  const handleSignOut = async () => {
+    await signOut();
+    window.location.hash = '#/';
+  };
+
   const renderSection = () => {
     switch (active) {
       case 'overview': return <Overview onNavigate={(s) => setActive(s as SectionId)} />;
@@ -54,7 +59,7 @@ export function AdminDashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 flex">
+    <div className="min-h-screen bg-theme flex">
       {/* Sidebar */}
       <aside className={`fixed lg:sticky top-0 left-0 h-screen w-64 glass border-r border-white/10 z-40 transition-transform duration-300 ${
         sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
@@ -85,7 +90,7 @@ export function AdminDashboard() {
           <a href="#/" className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-white hover:bg-white/5 transition">
             <ExternalLink size={18} /> View Site
           </a>
-          <button onClick={() => signOut()} className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-red-400 hover:bg-red-600/15 transition">
+          <button onClick={handleSignOut} className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-red-400 hover:bg-red-600/15 transition">
             <LogOut size={18} /> Sign Out
           </button>
         </div>

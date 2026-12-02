@@ -41,9 +41,9 @@ export function Modal({ open, onClose, title, children, maxWidth = 'max-w-lg' }:
           className={`glass-strong rounded-2xl w-full ${maxWidth} max-h-[90vh] overflow-y-auto`}
           onClick={(e) => e.stopPropagation()}
         >
-          <div className="flex items-center justify-between p-5 border-b border-white/10 sticky top-0 bg-slate-900/80 backdrop-blur-xl z-10 rounded-t-2xl">
-            <h3 className="text-xl font-bold text-white">{title}</h3>
-            <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white transition">
+          <div className="flex items-center justify-between p-5 border-b border-theme sticky top-0 z-10" style={{ backgroundColor: 'var(--card)' }}>
+            <h3 className="text-xl font-bold text-theme-primary">{title}</h3>
+            <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-white/10 text-theme-secondary hover:text-theme-primary transition">
               <X size={20} />
             </button>
           </div>

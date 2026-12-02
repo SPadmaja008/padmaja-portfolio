@@ -21,7 +21,7 @@ export function Section({ id, title, subtitle, children, className = '' }: Secti
           className="text-center mb-12"
         >
           <h2 className="text-3xl md:text-4xl font-bold gradient-text mb-3">{title}</h2>
-          {subtitle && <p className="text-slate-400 max-w-2xl mx-auto text-base md:text-lg">{subtitle}</p>}
+          {subtitle && <p className="text-theme-secondary max-w-2xl mx-auto text-base md:text-lg">{subtitle}</p>}
           <div className="mt-4 h-1 w-20 mx-auto rounded-full bg-gradient-to-r from-blue-500 to-indigo-500" />
         </motion.div>
         {children}

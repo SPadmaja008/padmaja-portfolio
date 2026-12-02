@@ -77,6 +77,20 @@
     -webkit-backdrop-filter: blur(24px);
     border: 1px solid var(--border);
   }
+  .surface {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+  }
+  .surface-deep {
+    background-color: var(--bg-deep);
+    border: 1px solid var(--border);
+  }
+  .field {
+    background-color: var(--input-bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .field::placeholder { color: var(--text-muted); }
   .gradient-text {
     background-image: linear-gradient(to right, var(--accent), #818cf8);
     -webkit-background-clip: text;
