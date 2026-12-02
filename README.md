@@ -4,7 +4,7 @@ A modern, responsive personal portfolio website showcasing my skills, projects, 
 
 ## 🌐 Live Website
 
-**[Visit My Portfolio](padmaja-dev.vercel.app)**
+**[Visit My Portfolio](https://padmaja-dev.vercel.app/)**
 
 ## ✨ Features
 
