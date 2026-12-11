@@ -129,7 +129,6 @@ export function Documents({ documents }: DocumentsProps) {
                     <div className="flex gap-2 mt-2">
                       <button
                         onClick={() => setPreview(doc)}
-                        disabled={!doc.file_url}
                         className="doc-view flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-md"
                       >
                         <Eye size={12} /> View

@@ -50,8 +50,7 @@ export function Certifications({ certificates }: CertificationsProps) {
               <div className="flex flex-wrap gap-2">
                 <button
                   onClick={() => setPreview(cert)}
-                  disabled={!cert.file_url}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium glass hover:bg-white/15 text-theme-primary disabled:opacity-30 transition"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium glass hover:bg-white/15 text-theme-primary transition"
                 >
                   <Eye size={13} /> View
                 </button>
