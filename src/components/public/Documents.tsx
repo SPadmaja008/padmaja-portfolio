@@ -7,13 +7,21 @@ import {
 import { Section } from '@/components/ui/Section';
 import { Modal } from '@/components/ui/Modal';
 import { Button } from '@/components/ui/Button';
-import type { DocumentItem, Project } from '@/lib/types';
+import type { DocumentItem, Achievement, Project } from '@/lib/types';
 
 const CARDS = [
   { key: 'Certifications', icon: Award, title: 'Certifications', color: 'from-indigo-500 to-purple-500' },
   { key: 'Internship Proofs', icon: Briefcase, title: 'Internship Proofs', color: 'from-emerald-500 to-teal-500' },
-  { key: 'Achievements', icon: Trophy, title: 'Achievements', color: 'from-amber-500 to-orange-500' },
 ] as const;
+
+// Homepage boxes show selected items first, then the rest by sort order.
+function homepageFirst<T extends { show_on_homepage: boolean; sort_order: number }>(items: T[]): T[] {
+  return [...items].sort((a, b) =>
+    a.show_on_homepage === b.show_on_homepage
+      ? a.sort_order - b.sort_order
+      : a.show_on_homepage ? -1 : 1
+  );
+}
 
 function formatBytes(bytes: number | null | undefined): string {
   if (!bytes) return '';
@@ -24,10 +32,11 @@ function formatBytes(bytes: number | null | undefined): string {
 
 interface DocumentsProps {
   documents: DocumentItem[];
+  achievements: Achievement[];
   projects: Project[];
 }
 
-export function Documents({ documents, projects }: DocumentsProps) {
+export function Documents({ documents, achievements, projects }: DocumentsProps) {
   const [preview, setPreview] = useState<DocumentItem | null>(null);
   const [projectDemo, setProjectDemo] = useState<Project | null>(null);
 
@@ -152,12 +161,61 @@ export function Documents({ documents, projects }: DocumentsProps) {
           );
         })}
 
-        {/* Projects box: synced live with the Projects section/table */}
+        {/* Achievements box: synced live with the achievements table */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: CARDS.length * 0.1 }}
+          className="glass rounded-2xl p-5 hover:bg-white/10 transition group"
+        >
+          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+            <Trophy size={24} className="text-white" />
+          </div>
+          <h3 className="text-lg font-bold text-theme-primary mb-1">Achievements</h3>
+          <p className="text-xs text-theme-muted mb-3">{achievements.length} achievement{achievements.length !== 1 ? 's' : ''}</p>
+
+          <div className="space-y-2">
+            {achievements.length === 0 && (
+              <p className="text-sm text-theme-muted italic">No achievements added yet.</p>
+            )}
+            {homepageFirst(achievements).map(a => (
+              <div key={a.id} className="doc-card rounded-lg p-3">
+                <p className="doc-card-title text-sm font-medium truncate">{a.title}</p>
+                {a.event_name && <p className="doc-card-desc text-xs mt-0.5">{a.event_name}{a.event_date ? ` · ${a.event_date}` : ''}</p>}
+                <div className="flex flex-wrap gap-1.5 mt-2">
+                  {a.proof_url && (
+                    <a
+                      href={a.proof_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="doc-view flex items-center gap-1 text-xs font-medium px-2 py-1 rounded-md"
+                    >
+                      <Eye size={11} /> View
+                    </a>
+                  )}
+                  {a.proof_url && (
+                    <a
+                      href={a.proof_url}
+                      download
+                      className="flex items-center gap-1 text-xs px-2 py-1 rounded-md bg-white/5 hover:bg-white/15 text-theme-secondary transition"
+                    >
+                      <Download size={11} /> Download
+                    </a>
+                  )}
+                  {!a.proof_url && <span className="text-xs text-theme-muted italic">No proof file</span>}
+                </div>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+
+        {/* Projects box: synced live with the Projects section/table */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: (CARDS.length + 1) * 0.1 }}
           className="glass rounded-2xl p-5 hover:bg-white/10 transition group"
         >
           <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-500 flex items-center justify-center mb-4 group-hover:scale-110 transition">
@@ -170,7 +228,7 @@ export function Documents({ documents, projects }: DocumentsProps) {
             {projects.length === 0 && (
               <p className="text-sm text-theme-muted italic">No projects added yet.</p>
             )}
-            {projects.map(proj => (
+            {homepageFirst(projects).map(proj => (
               <div key={proj.id} className="doc-card rounded-lg p-3">
                 <p className="doc-card-title text-sm font-medium truncate">{proj.title}</p>
                 {proj.description && (

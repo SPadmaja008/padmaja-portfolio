@@ -33,6 +33,7 @@ export interface Project {
   live_url: string | null;
   demo_url: string | null;
   docs_url: string | null;
+  show_on_homepage: boolean;
   sort_order: number;
   created_at: string;
 }
@@ -80,6 +81,7 @@ export interface Achievement {
   event_date: string;
   proof_url: string | null;
   verification_url: string | null;
+  show_on_homepage: boolean;
   sort_order: number;
   created_at: string;
 }
@@ -94,6 +96,7 @@ export interface DocumentItem {
   file_type: 'pdf' | 'image';
   file_size: number | null;
   mime_type: string | null;
+  show_on_homepage: boolean;
   sort_order: number;
   created_at: string;
 }

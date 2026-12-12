@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Plus, Pencil, Trash2, Loader2, Save, X, FileText, Image as ImageIcon } from 'lucide-react';
-import { Input, Textarea } from '@/components/ui/Form';
+import { Plus, Pencil, Trash2, Loader2, Save, X, FileText, Image as ImageIcon, AlertCircle } from 'lucide-react';
+import { Input, Textarea, Checkbox } from '@/components/ui/Form';
 import { Button } from '@/components/ui/Button';
 import { Modal } from '@/components/ui/Modal';
 import { ConfirmDialog } from '@/components/admin/ConfirmDialog';
@@ -8,13 +8,17 @@ import { FileUpload } from '@/components/admin/FileUpload';
 import { supabase } from '@/lib/supabase';
 import type { Achievement } from '@/lib/types';
 
+// Max items that may be flagged "Show on Homepage" per category
+export const HOMEPAGE_MAX = 2;
+
 export function AchievementsManager() {
   const [items, setItems] = useState<Achievement[]>([]);
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState<Achievement | null>(null);
   const [creating, setCreating] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<Achievement | null>(null);
-  const [form, setForm] = useState({ title: '', description: '', event_name: '', event_date: '', proof_url: '' as string | null, verification_url: '' as string | null, sort_order: 0 });
+  const [form, setForm] = useState({ title: '', description: '', event_name: '', event_date: '', proof_url: '' as string | null, verification_url: '' as string | null, show_on_homepage: false, sort_order: 0 });
+  const [formError, setFormError] = useState('');
 
   const load = async () => {
     const { data } = await supabase.from('achievements').select('*').order('sort_order');
@@ -25,13 +29,27 @@ export function AchievementsManager() {
   useEffect(() => { load(); }, []);
 
   const openCreate = () => {
-    setForm({ title: '', description: '', event_name: '', event_date: '', proof_url: null, verification_url: null, sort_order: items.length + 1 });
+    setForm({ title: '', description: '', event_name: '', event_date: '', proof_url: null, verification_url: null, show_on_homepage: false, sort_order: items.length + 1 });
+    setFormError('');
     setCreating(true);
   };
 
   const openEdit = (a: Achievement) => {
-    setForm({ title: a.title, description: a.description, event_name: a.event_name, event_date: a.event_date, proof_url: a.proof_url, verification_url: a.verification_url, sort_order: a.sort_order });
+    setForm({ title: a.title, description: a.description, event_name: a.event_name, event_date: a.event_date, proof_url: a.proof_url, verification_url: a.verification_url, show_on_homepage: a.show_on_homepage, sort_order: a.sort_order });
+    setFormError('');
     setEditing(a);
+  };
+
+  const handleHomepageChange = (checked: boolean) => {
+    if (checked && !form.show_on_homepage) {
+      const selectedCount = items.filter(i => i.show_on_homepage && i.id !== editing?.id).length;
+      if (selectedCount >= HOMEPAGE_MAX) {
+        setFormError(`Only ${HOMEPAGE_MAX} items can be shown on the homepage for this category. Deselect one first.`);
+        return;
+      }
+    }
+    setFormError('');
+    setForm({ ...form, show_on_homepage: checked });
   };
 
   const save = async () => {
@@ -92,6 +110,17 @@ export function AchievementsManager() {
         <Input label="Event Name" value={form.event_name} onChange={e => setForm({ ...form, event_name: e.target.value })} />
         <Input label="Event Date" value={form.event_date} onChange={e => setForm({ ...form, event_date: e.target.value })} placeholder="e.g. March 2025" />
         <Input label="Verification URL" value={form.verification_url ?? ''} onChange={e => setForm({ ...form, verification_url: e.target.value })} placeholder="https://..." />
+        <Checkbox
+          label="Show on Homepage"
+          checked={form.show_on_homepage}
+          onChange={handleHomepageChange}
+          hint={`Up to ${HOMEPAGE_MAX} items can be shown in the homepage Achievements box. Unselected items still appear in the full Achievements section.`}
+        />
+        {formError && (
+          <div className="flex items-center gap-2 p-3 rounded-xl bg-amber-600/15 text-amber-400 text-sm mb-4">
+            <AlertCircle size={16} /> {formError}
+          </div>
+        )}
         <div className="mb-4">
           <label className="block text-sm font-medium text-slate-300 mb-1.5">Proof Document</label>
           {form.proof_url && <div className="mb-2 flex items-center gap-3"><a href={form.proof_url} target="_blank" rel="noopener noreferrer" className="text-blue-400 text-sm hover:underline">View current</a><button onClick={() => setForm({ ...form, proof_url: null })} className="text-red-400 text-sm hover:underline">Remove</button></div>}

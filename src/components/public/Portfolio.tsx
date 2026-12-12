@@ -32,7 +32,7 @@ export function Portfolio() {
     <div className="min-h-screen bg-theme transition-theme">
       <Navbar />
       <Hero profile={data.profile} resumeUrl={resumeUrl} />
-      <Documents documents={data.documents} projects={data.projects} />
+      <Documents documents={data.documents} achievements={data.achievements} projects={data.projects} />
       <About profile={data.profile} experience={data.experience} />
       <Skills skills={data.skills} />
       <Projects projects={data.projects} />

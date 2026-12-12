@@ -34,3 +34,27 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
   )
 );
 Textarea.displayName = 'Textarea';
+
+interface CheckboxProps {
+  label: string;
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+  hint?: string;
+}
+
+export function Checkbox({ label, checked, onChange, hint }: CheckboxProps) {
+  return (
+    <div className="mb-4">
+      <label className="flex items-center gap-2.5 cursor-pointer select-none">
+        <input
+          type="checkbox"
+          checked={checked}
+          onChange={e => onChange(e.target.checked)}
+          className="w-4 h-4 rounded accent-blue-500 cursor-pointer"
+        />
+        <span className="text-sm font-medium text-theme-secondary">{label}</span>
+      </label>
+      {hint && <p className="text-xs text-theme-muted mt-1" style={{ marginLeft: '1.625rem' }}>{hint}</p>}
+    </div>
+  );
+}
