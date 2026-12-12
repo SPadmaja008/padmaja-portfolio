@@ -2,17 +2,17 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   FileText, Award, Briefcase, Trophy, Eye, Download, Upload, X, ExternalLink,
+  FolderGit2, Github, PlayCircle, BookOpen,
 } from 'lucide-react';
 import { Section } from '@/components/ui/Section';
 import { Modal } from '@/components/ui/Modal';
 import { Button } from '@/components/ui/Button';
-import type { DocumentItem } from '@/lib/types';
+import type { DocumentItem, Project } from '@/lib/types';
 
 const CARDS = [
   { key: 'Certifications', icon: Award, title: 'Certifications', color: 'from-indigo-500 to-purple-500' },
   { key: 'Internship Proofs', icon: Briefcase, title: 'Internship Proofs', color: 'from-emerald-500 to-teal-500' },
   { key: 'Achievements', icon: Trophy, title: 'Achievements', color: 'from-amber-500 to-orange-500' },
-  { key: 'General', icon: FileText, title: 'Other Documents', color: 'from-slate-500 to-slate-600' },
 ] as const;
 
 function formatBytes(bytes: number | null | undefined): string {
@@ -24,13 +24,15 @@ function formatBytes(bytes: number | null | undefined): string {
 
 interface DocumentsProps {
   documents: DocumentItem[];
+  projects: Project[];
 }
 
-export function Documents({ documents }: DocumentsProps) {
+export function Documents({ documents, projects }: DocumentsProps) {
   const [preview, setPreview] = useState<DocumentItem | null>(null);
+  const [projectDemo, setProjectDemo] = useState<Project | null>(null);
 
   const resume = documents.find(d => d.category === 'Resume');
-  const otherDocs = documents.filter(d => d.category !== 'Resume');
+  const docCards = documents.filter(d => d.category !== 'Resume' && d.category !== 'General');
 
   return (
     <Section
@@ -90,10 +92,10 @@ export function Documents({ documents }: DocumentsProps) {
         </motion.div>
       </div>
 
-      {/* Other document categories */}
+      {/* Document categories + Projects */}
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {CARDS.map((card, idx) => {
-          const items = otherDocs.filter(d => d.category === card.key);
+          const items = docCards.filter(d => d.category === card.key);
           const Icon = card.icon;
           return (
             <motion.div
@@ -149,10 +151,119 @@ export function Documents({ documents }: DocumentsProps) {
             </motion.div>
           );
         })}
+
+        {/* Projects box: synced live with the Projects section/table */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: CARDS.length * 0.1 }}
+          className="glass rounded-2xl p-5 hover:bg-white/10 transition group"
+        >
+          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-500 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+            <FolderGit2 size={24} className="text-white" />
+          </div>
+          <h3 className="text-lg font-bold text-theme-primary mb-1">Projects</h3>
+          <p className="text-xs text-theme-muted mb-3">{projects.length} project{projects.length !== 1 ? 's' : ''}</p>
+
+          <div className="space-y-2">
+            {projects.length === 0 && (
+              <p className="text-sm text-theme-muted italic">No projects added yet.</p>
+            )}
+            {projects.map(proj => (
+              <div key={proj.id} className="doc-card rounded-lg p-3">
+                <p className="doc-card-title text-sm font-medium truncate">{proj.title}</p>
+                {proj.description && (
+                  <p className="doc-card-desc text-xs mt-0.5 line-clamp-2">{proj.description}</p>
+                )}
+                <div className="flex flex-wrap gap-1.5 mt-2">
+                  {proj.github_url && (
+                    <a
+                      href={proj.github_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-1 text-xs px-2 py-1 rounded-md bg-white/5 hover:bg-white/15 text-theme-secondary transition"
+                    >
+                      <Github size={11} /> Code
+                    </a>
+                  )}
+                  {proj.live_url && (
+                    <a
+                      href={proj.live_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-1 text-xs px-2 py-1 rounded-md bg-blue-600/20 text-blue-300 hover:bg-blue-600/30 transition"
+                    >
+                      <ExternalLink size={11} /> Live
+                    </a>
+                  )}
+                  {proj.demo_url && (
+                    <button
+                      onClick={() => setProjectDemo(proj)}
+                      className="doc-view flex items-center gap-1 text-xs font-medium px-2 py-1 rounded-md"
+                    >
+                      <PlayCircle size={11} /> Demo
+                    </button>
+                  )}
+                  {proj.docs_url && (
+                    <a
+                      href={proj.docs_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-1 text-xs px-2 py-1 rounded-md bg-white/5 hover:bg-white/15 text-theme-secondary transition"
+                    >
+                      <BookOpen size={11} /> Docs
+                    </a>
+                  )}
+                  {!proj.github_url && !proj.live_url && !proj.demo_url && !proj.docs_url && (
+                    <span className="text-xs text-theme-muted italic">No links yet</span>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </motion.div>
       </div>
 
       <DocumentPreview doc={preview} onClose={() => setPreview(null)} />
+      <ProjectDemoModal project={projectDemo} onClose={() => setProjectDemo(null)} />
     </Section>
+  );
+}
+
+function ProjectDemoModal({ project, onClose }: { project: Project | null; onClose: () => void }) {
+  if (!project || !project.demo_url) return null;
+  const yt = project.demo_url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([\w-]{11})/);
+  return (
+    <Modal open={!!project} onClose={onClose} title={`${project.title} — Demo`} maxWidth="max-w-4xl">
+      <div>
+        {yt ? (
+          <div className="aspect-video w-full rounded-lg overflow-hidden bg-black">
+            <iframe
+              src={`https://www.youtube.com/embed/${yt[1]}`}
+              title={`${project.title} demo`}
+              className="w-full h-full"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+          </div>
+        ) : (
+          <div className="flex flex-col items-center justify-center py-12">
+            <PlayCircle size={48} className="text-theme-muted mb-3" />
+            <p className="text-theme-secondary mb-4">This demo opens in a new tab.</p>
+            <a href={project.demo_url} target="_blank" rel="noopener noreferrer">
+              <Button><PlayCircle size={16} /> Open Demo</Button>
+            </a>
+          </div>
+        )}
+        <div className="flex gap-3 mt-4">
+          <a href={project.demo_url} target="_blank" rel="noopener noreferrer">
+            <Button variant="ghost"><ExternalLink size={16} /> Open in new tab</Button>
+          </a>
+          <Button variant="ghost" onClick={onClose}><X size={16} /> Close</Button>
+        </div>
+      </div>
+    </Modal>
   );
 }
 

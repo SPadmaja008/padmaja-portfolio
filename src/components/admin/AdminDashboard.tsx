@@ -21,14 +21,14 @@ type SectionId =
   | 'platforms' | 'certificates' | 'achievements' | 'documents' | 'settings';
 
 const NAV: { id: SectionId; label: string; icon: typeof LayoutDashboard }[] = [
+  { id: 'projects', label: 'Projects', icon: FolderGit2 },
+  { id: 'certificates', label: 'Certifications', icon: Award },
+  { id: 'achievements', label: 'Achievements', icon: Trophy },
+  { id: 'experience', label: 'Experience', icon: Briefcase },
   { id: 'overview', label: 'Dashboard', icon: LayoutDashboard },
   { id: 'profile', label: 'Home Page', icon: User },
   { id: 'skills', label: 'Skills', icon: Code2 },
-  { id: 'projects', label: 'Projects', icon: FolderGit2 },
-  { id: 'experience', label: 'Experience', icon: Briefcase },
   { id: 'platforms', label: 'Platforms', icon: Link2 },
-  { id: 'certificates', label: 'Certificates', icon: Award },
-  { id: 'achievements', label: 'Achievements', icon: Trophy },
   { id: 'documents', label: 'Documents', icon: FileText },
   { id: 'settings', label: 'Settings', icon: Settings },
 ];
