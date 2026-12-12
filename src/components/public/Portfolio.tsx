@@ -7,6 +7,7 @@ import { Projects } from '@/components/public/Projects';
 import { ExperienceTimeline } from '@/components/public/Experience';
 import { Platforms } from '@/components/public/Platforms';
 import { Certifications } from '@/components/public/Certifications';
+import { Achievements } from '@/components/public/Achievements';
 import { Contact } from '@/components/public/Contact';
 import { Footer } from '@/components/public/Footer';
 import { usePortfolioData } from '@/lib/usePortfolioData';
@@ -38,6 +39,7 @@ export function Portfolio() {
       <ExperienceTimeline experience={data.experience} />
       <Platforms platforms={data.platforms} />
       <Certifications certificates={data.certificates} />
+      <Achievements achievements={data.achievements} />
       <Contact profile={data.profile} />
       <Footer profile={data.profile} />
     </div>
