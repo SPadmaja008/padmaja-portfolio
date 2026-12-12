@@ -5,6 +5,7 @@ export interface Profile {
   intro: string;
   photo_url: string | null;
   email: string;
+  phone: string;
   linkedin_url: string;
   github_url: string;
   footer_text: string;

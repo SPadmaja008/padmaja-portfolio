@@ -30,7 +30,7 @@ export function ProfileManager() {
     if (profile) {
       const { error } = await supabase.from('profile').update({
         name: form.name, title: form.title, intro: form.intro,
-        photo_url: form.photo_url, email: form.email,
+        photo_url: form.photo_url, email: form.email, phone: form.phone,
         linkedin_url: form.linkedin_url, github_url: form.github_url,
         footer_text: form.footer_text, meta_description: form.meta_description,
         site_title: form.site_title, updated_at: new Date().toISOString(),
@@ -39,7 +39,7 @@ export function ProfileManager() {
     } else {
       const { error } = await supabase.from('profile').insert({
         name: form.name, title: form.title, intro: form.intro,
-        photo_url: form.photo_url, email: form.email,
+        photo_url: form.photo_url, email: form.email, phone: form.phone,
         linkedin_url: form.linkedin_url, github_url: form.github_url,
         footer_text: form.footer_text,
       });
@@ -84,6 +84,7 @@ export function ProfileManager() {
         </div>
 
         <Input label="Email" value={form.email ?? ''} onChange={e => setForm({ ...form, email: e.target.value })} />
+        <Input label="Phone Number" type="tel" value={form.phone ?? ''} onChange={e => setForm({ ...form, phone: e.target.value })} placeholder="e.g. +91 98765 43210" />
         <Input label="LinkedIn URL" value={form.linkedin_url ?? ''} onChange={e => setForm({ ...form, linkedin_url: e.target.value })} />
         <Input label="GitHub URL" value={form.github_url ?? ''} onChange={e => setForm({ ...form, github_url: e.target.value })} />
         <Input label="Footer Text" value={form.footer_text ?? ''} onChange={e => setForm({ ...form, footer_text: e.target.value })} />

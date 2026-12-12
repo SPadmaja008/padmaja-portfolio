@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Linkedin, Github, Send, CheckCircle, AlertCircle } from 'lucide-react';
+import { Mail, Linkedin, Github, Phone, Send, CheckCircle, AlertCircle } from 'lucide-react';
 import { Section } from '@/components/ui/Section';
 import { Input, Textarea } from '@/components/ui/Form';
 import { Button } from '@/components/ui/Button';
@@ -61,6 +61,12 @@ export function Contact({ profile }: ContactProps) {
               <div><p className="text-xs text-theme-muted">Email</p><p className="text-sm text-theme-primary">{profile.email}</p></div>
             </a>
           )}
+          {profile?.phone && (
+            <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-900/40 hover:bg-white/10 transition">
+              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-500 flex items-center justify-center"><Phone size={18} className="text-white" /></div>
+              <div><p className="text-xs text-theme-muted">Phone</p><p className="text-sm text-theme-primary">{profile.phone}</p></div>
+            </div>
+          )}
           {profile?.linkedin_url && (
             <a href={profile.linkedin_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 p-3 rounded-xl bg-slate-900/40 hover:bg-white/10 transition">
               <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-600 to-sky-500 flex items-center justify-center"><Linkedin size={18} className="text-white" /></div>
@@ -73,7 +79,7 @@ export function Contact({ profile }: ContactProps) {
               <div><p className="text-xs text-theme-muted">GitHub</p><p className="text-sm text-theme-primary truncate">{profile.github_url}</p></div>
             </a>
           )}
-          {!profile?.email && !profile?.linkedin_url && (
+          {!profile?.email && !profile?.phone && !profile?.linkedin_url && (
             <p className="text-sm text-theme-muted">Contact links will appear here once the owner sets them up.</p>
           )}
         </motion.div>
