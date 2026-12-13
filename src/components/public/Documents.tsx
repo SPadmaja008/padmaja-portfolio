@@ -7,21 +7,8 @@ import {
 import { Section } from '@/components/ui/Section';
 import { Modal } from '@/components/ui/Modal';
 import { Button } from '@/components/ui/Button';
-import type { DocumentItem, Achievement, Project } from '@/lib/types';
-
-const CARDS = [
-  { key: 'Certifications', icon: Award, title: 'Certifications', color: 'from-indigo-500 to-purple-500' },
-  { key: 'Internship Proofs', icon: Briefcase, title: 'Internship Proofs', color: 'from-emerald-500 to-teal-500' },
-] as const;
-
-// Homepage boxes show selected items first, then the rest by sort order.
-function homepageFirst<T extends { show_on_homepage: boolean; sort_order: number }>(items: T[]): T[] {
-  return [...items].sort((a, b) =>
-    a.show_on_homepage === b.show_on_homepage
-      ? a.sort_order - b.sort_order
-      : a.show_on_homepage ? -1 : 1
-  );
-}
+import { homepageFirst } from '@/lib/homepage';
+import type { DocumentItem, Achievement, Project, Certificate, Experience } from '@/lib/types';
 
 function formatBytes(bytes: number | null | undefined): string {
   if (!bytes) return '';
@@ -30,18 +17,34 @@ function formatBytes(bytes: number | null | undefined): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
+function fileKind(url: string): 'pdf' | 'image' {
+  return /\.pdf($|\?)/i.test(url) ? 'pdf' : 'image';
+}
+
 interface DocumentsProps {
   documents: DocumentItem[];
+  certificates: Certificate[];
+  experience: Experience[];
   achievements: Achievement[];
   projects: Project[];
 }
 
-export function Documents({ documents, achievements, projects }: DocumentsProps) {
+interface PreviewFile {
+  title: string;
+  url: string;
+  kind: 'pdf' | 'image';
+}
+
+export function Documents({ documents, certificates, experience, achievements, projects }: DocumentsProps) {
   const [preview, setPreview] = useState<DocumentItem | null>(null);
+  const [filePreview, setFilePreview] = useState<PreviewFile | null>(null);
   const [projectDemo, setProjectDemo] = useState<Project | null>(null);
 
   const resume = documents.find(d => d.category === 'Resume');
-  const docCards = documents.filter(d => d.category !== 'Resume' && d.category !== 'General');
+  const internships = experience.filter(e => e.type === 'internship');
+
+  const openFile = (title: string, url: string) =>
+    setFilePreview({ title, url, kind: fileKind(url) });
 
   return (
     <Section
@@ -101,72 +104,108 @@ export function Documents({ documents, achievements, projects }: DocumentsProps)
         </motion.div>
       </div>
 
-      {/* Document categories + Projects */}
+      {/* Homepage boxes: each reads its own canonical table */}
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {CARDS.map((card, idx) => {
-          const items = docCards.filter(d => d.category === card.key);
-          const Icon = card.icon;
-          return (
-            <motion.div
-              key={card.key}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.1 }}
-              className="glass rounded-2xl p-5 hover:bg-white/10 transition group"
-            >
-              <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${card.color} flex items-center justify-center mb-4 group-hover:scale-110 transition`}>
-                <Icon size={24} className="text-white" />
-              </div>
-              <h3 className="text-lg font-bold text-theme-primary mb-1">{card.title}</h3>
-              <p className="text-xs text-theme-muted mb-3">{items.length} document{items.length !== 1 ? 's' : ''}</p>
+        {/* Certifications box: synced live with the certificates table */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0 }}
+          className="glass rounded-2xl p-5 hover:bg-white/10 transition group"
+        >
+          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+            <Award size={24} className="text-white" />
+          </div>
+          <h3 className="text-lg font-bold text-theme-primary mb-1">Certifications</h3>
+          <p className="text-xs text-theme-muted mb-3">{certificates.length} certificate{certificates.length !== 1 ? 's' : ''}</p>
 
-              <div className="space-y-2">
-                {items.length === 0 && (
-                  <p className="text-sm text-theme-muted italic">No documents uploaded yet.</p>
-                )}
-                {items.map(doc => (
-                  <div key={doc.id} className="doc-card rounded-lg p-3">
-                    <p className="doc-card-title text-sm font-medium truncate">{doc.title}</p>
-                    {doc.description && (
-                      <p className="doc-card-desc text-xs mt-0.5 line-clamp-2">{doc.description}</p>
-                    )}
-                    <div className="flex flex-wrap items-center gap-2 mt-1.5 text-xs text-theme-muted">
-                      {doc.file_date && <span>{doc.file_date}</span>}
-                      {doc.file_url && formatBytes(doc.file_size) && (
-                        <span>· {formatBytes(doc.file_size)}</span>
-                      )}
-                    </div>
-                    <div className="flex gap-2 mt-2">
-                      <button
-                        onClick={() => setPreview(doc)}
-                        className="doc-view flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-md"
-                      >
-                        <Eye size={12} /> View
-                      </button>
-                      {doc.file_url && (
-                        <a
-                          href={doc.file_url}
-                          download
-                          className="flex items-center gap-1 text-xs px-2.5 py-1 rounded-md bg-white/5 hover:bg-white/15 text-theme-secondary transition"
-                        >
-                          <Download size={12} /> Download
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                ))}
+          <div className="space-y-2">
+            {certificates.length === 0 && (
+              <p className="text-sm text-theme-muted italic">No certificates added yet.</p>
+            )}
+            {homepageFirst(certificates).map(cert => (
+              <div key={cert.id} className="doc-card rounded-lg p-3">
+                <p className="doc-card-title text-sm font-medium truncate">{cert.title}</p>
+                {cert.organization && <p className="doc-card-desc text-xs mt-0.5">{cert.organization}{cert.completion_date ? ` · ${cert.completion_date}` : ''}</p>}
+                <div className="flex flex-wrap gap-1.5 mt-2">
+                  {cert.file_url && (
+                    <button
+                      onClick={() => openFile(cert.title, cert.file_url!)}
+                      className="doc-view flex items-center gap-1 text-xs font-medium px-2 py-1 rounded-md"
+                    >
+                      <Eye size={11} /> View
+                    </button>
+                  )}
+                  {cert.file_url && (
+                    <a
+                      href={cert.file_url}
+                      download
+                      className="flex items-center gap-1 text-xs px-2 py-1 rounded-md bg-white/5 hover:bg-white/15 text-theme-secondary transition"
+                    >
+                      <Download size={11} /> Download
+                    </a>
+                  )}
+                  {!cert.file_url && <span className="text-xs text-theme-muted italic">No file yet</span>}
+                </div>
               </div>
-            </motion.div>
-          );
-        })}
+            ))}
+          </div>
+        </motion.div>
+
+        {/* Internship Proofs box: synced live with internship entries in experience */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.1 }}
+          className="glass rounded-2xl p-5 hover:bg-white/10 transition group"
+        >
+          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+            <Briefcase size={24} className="text-white" />
+          </div>
+          <h3 className="text-lg font-bold text-theme-primary mb-1">Internship Proofs</h3>
+          <p className="text-xs text-theme-muted mb-3">{internships.length} internship{internships.length !== 1 ? 's' : ''}</p>
+
+          <div className="space-y-2">
+            {internships.length === 0 && (
+              <p className="text-sm text-theme-muted italic">No internships added yet.</p>
+            )}
+            {homepageFirst(internships).map(exp => (
+              <div key={exp.id} className="doc-card rounded-lg p-3">
+                <p className="doc-card-title text-sm font-medium truncate">{exp.title}</p>
+                {exp.organization && <p className="doc-card-desc text-xs mt-0.5">{exp.organization}{exp.duration ? ` · ${exp.duration}` : ''}</p>}
+                <div className="flex flex-wrap gap-1.5 mt-2">
+                  {exp.certificate_url && (
+                    <button
+                      onClick={() => openFile(exp.title, exp.certificate_url!)}
+                      className="doc-view flex items-center gap-1 text-xs font-medium px-2 py-1 rounded-md"
+                    >
+                      <Eye size={11} /> View
+                    </button>
+                  )}
+                  {exp.certificate_url && (
+                    <a
+                      href={exp.certificate_url}
+                      download
+                      className="flex items-center gap-1 text-xs px-2 py-1 rounded-md bg-white/5 hover:bg-white/15 text-theme-secondary transition"
+                    >
+                      <Download size={11} /> Download
+                    </a>
+                  )}
+                  {!exp.certificate_url && <span className="text-xs text-theme-muted italic">No proof file</span>}
+                </div>
+              </div>
+            ))}
+          </div>
+        </motion.div>
 
         {/* Achievements box: synced live with the achievements table */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ delay: CARDS.length * 0.1 }}
+          transition={{ delay: 0.2 }}
           className="glass rounded-2xl p-5 hover:bg-white/10 transition group"
         >
           <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center mb-4 group-hover:scale-110 transition">
@@ -185,14 +224,12 @@ export function Documents({ documents, achievements, projects }: DocumentsProps)
                 {a.event_name && <p className="doc-card-desc text-xs mt-0.5">{a.event_name}{a.event_date ? ` · ${a.event_date}` : ''}</p>}
                 <div className="flex flex-wrap gap-1.5 mt-2">
                   {a.proof_url && (
-                    <a
-                      href={a.proof_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <button
+                      onClick={() => openFile(a.title, a.proof_url!)}
                       className="doc-view flex items-center gap-1 text-xs font-medium px-2 py-1 rounded-md"
                     >
                       <Eye size={11} /> View
-                    </a>
+                    </button>
                   )}
                   {a.proof_url && (
                     <a
@@ -215,7 +252,7 @@ export function Documents({ documents, achievements, projects }: DocumentsProps)
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ delay: (CARDS.length + 1) * 0.1 }}
+          transition={{ delay: 0.3 }}
           className="glass rounded-2xl p-5 hover:bg-white/10 transition group"
         >
           <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-500 flex items-center justify-center mb-4 group-hover:scale-110 transition">
@@ -284,6 +321,7 @@ export function Documents({ documents, achievements, projects }: DocumentsProps)
       </div>
 
       <DocumentPreview doc={preview} onClose={() => setPreview(null)} />
+      <FilePreviewModal file={filePreview} onClose={() => setFilePreview(null)} />
       <ProjectDemoModal project={projectDemo} onClose={() => setProjectDemo(null)} />
     </Section>
   );
@@ -354,6 +392,28 @@ function DocumentPreview({ doc, onClose }: { doc: DocumentItem | null; onClose: 
           <p className="text-sm text-theme-muted mt-1">The owner can upload it from the admin dashboard.</p>
         </div>
       )}
+    </Modal>
+  );
+}
+
+function FilePreviewModal({ file, onClose }: { file: PreviewFile | null; onClose: () => void }) {
+  if (!file) return null;
+  return (
+    <Modal open={!!file} onClose={onClose} title={file.title} maxWidth="max-w-3xl">
+      {file.kind === 'pdf' ? (
+        <iframe src={file.url} className="w-full h-[60vh] rounded-lg" title={file.title} />
+      ) : (
+        <img src={file.url} alt={file.title} className="w-full rounded-lg" />
+      )}
+      <div className="flex flex-wrap items-center gap-3 mt-4">
+        <a href={file.url} download>
+          <Button><Download size={16} /> Download</Button>
+        </a>
+        <a href={file.url} target="_blank" rel="noopener noreferrer">
+          <Button variant="ghost"><ExternalLink size={16} /> Open in new tab</Button>
+        </a>
+        <Button variant="ghost" onClick={onClose}><X size={16} /> Close</Button>
+      </div>
     </Modal>
   );
 }

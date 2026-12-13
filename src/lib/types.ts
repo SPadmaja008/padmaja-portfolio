@@ -47,6 +47,7 @@ export interface Experience {
   description: string;
   technologies: string[];
   certificate_url: string | null;
+  show_on_homepage: boolean;
   sort_order: number;
   created_at: string;
 }
@@ -69,6 +70,7 @@ export interface Certificate {
   file_type: 'pdf' | 'image';
   verification_url: string | null;
   category: string;
+  show_on_homepage: boolean;
   sort_order: number;
   created_at: string;
 }

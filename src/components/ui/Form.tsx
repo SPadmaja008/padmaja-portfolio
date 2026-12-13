@@ -50,7 +50,8 @@ export function Checkbox({ label, checked, onChange, hint }: CheckboxProps) {
           type="checkbox"
           checked={checked}
           onChange={e => onChange(e.target.checked)}
-          className="w-4 h-4 rounded accent-blue-500 cursor-pointer"
+          style={{ accentColor: 'var(--accent)' }}
+          className="w-4 h-4 rounded cursor-pointer"
         />
         <span className="text-sm font-medium text-theme-secondary">{label}</span>
       </label>

@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Plus, Pencil, Trash2, Loader2, Save, X, Search, Github, ExternalLink, PlayCircle, BookOpen, CheckCircle2, AlertCircle } from 'lucide-react';
-import { Input, Textarea } from '@/components/ui/Form';
+import { Input, Textarea, Checkbox } from '@/components/ui/Form';
 import { Button } from '@/components/ui/Button';
 import { Modal } from '@/components/ui/Modal';
 import { ConfirmDialog } from '@/components/admin/ConfirmDialog';
 import { FileUpload } from '@/components/admin/FileUpload';
 import { supabase } from '@/lib/supabase';
+import { HOMEPAGE_MAX, homepageSlotAvailable, HOMEPAGE_LIMIT_MESSAGE } from '@/lib/homepage';
 import type { Project } from '@/lib/types';
 
 function isValidUrl(value: string): boolean {
@@ -27,12 +28,14 @@ interface ProjectForm {
   live_url: string;
   demo_url: string;
   docs_url: string;
+  show_on_homepage: boolean;
   sort_order: number;
 }
 
 const EMPTY_FORM: ProjectForm = {
   title: '', description: '', tech_stack: '', image_url: null,
-  github_url: '', live_url: '', demo_url: '', docs_url: '', sort_order: 0,
+  github_url: '', live_url: '', demo_url: '', docs_url: '',
+  show_on_homepage: false, sort_order: 0,
 };
 
 export function ProjectsManager() {
@@ -68,6 +71,7 @@ export function ProjectsManager() {
       tech_stack: p.tech_stack.join(', '), image_url: p.image_url,
       github_url: p.github_url ?? '', live_url: p.live_url ?? '',
       demo_url: p.demo_url ?? '', docs_url: p.docs_url ?? '',
+      show_on_homepage: p.show_on_homepage,
       sort_order: p.sort_order,
     });
     setErrors({});
@@ -86,6 +90,16 @@ export function ProjectsManager() {
     return Object.keys(next).length === 0;
   };
 
+  const handleHomepageChange = (checked: boolean) => {
+    if (checked && !homepageSlotAvailable(projects, editing?.id ?? null)) {
+      setErrors({});
+      setSaveError(HOMEPAGE_LIMIT_MESSAGE);
+      return;
+    }
+    setSaveError('');
+    setForm({ ...form, show_on_homepage: checked });
+  };
+
   const save = async () => {
     if (!validate()) return;
     setSaving(true);
@@ -95,7 +109,8 @@ export function ProjectsManager() {
       tech_stack: form.tech_stack.split(',').map(t => t.trim()).filter(Boolean),
       image_url: form.image_url, github_url: form.github_url || null,
       live_url: form.live_url || null, demo_url: form.demo_url || null,
-      docs_url: form.docs_url || null, sort_order: form.sort_order,
+      docs_url: form.docs_url || null, show_on_homepage: form.show_on_homepage,
+      sort_order: form.sort_order,
     };
     let error: { message: string } | null = null;
     if (editing) {
@@ -152,6 +167,7 @@ export function ProjectsManager() {
         <div>
           <h1 className="text-2xl font-bold text-white mb-1">Projects Management</h1>
           <p className="text-slate-400 text-sm">Add, edit, and manage your portfolio projects with links to code, demos, and docs.</p>
+          <p className="text-xs text-slate-500 mt-1">{projects.length} record{projects.length !== 1 ? 's' : ''} · {projects.filter(p => p.show_on_homepage).length} on homepage</p>
         </div>
         <Button onClick={openCreate}><Plus size={16} /> Add Project</Button>
       </div>
@@ -212,6 +228,13 @@ export function ProjectsManager() {
         </div>
 
         <Input label="Sort Order" type="number" value={form.sort_order} onChange={e => setForm({ ...form, sort_order: parseInt(e.target.value) || 0 })} />
+
+        <Checkbox
+          label="Show on Homepage"
+          checked={form.show_on_homepage}
+          onChange={handleHomepageChange}
+          hint={`Up to ${HOMEPAGE_MAX} projects can be shown in the homepage Projects box. Unselected projects still appear in the full Projects section.`}
+/>
 
         {saveError && (
           <div className="mb-4 flex items-center gap-2 text-red-400 text-sm">

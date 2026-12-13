@@ -6,10 +6,8 @@ import { Modal } from '@/components/ui/Modal';
 import { ConfirmDialog } from '@/components/admin/ConfirmDialog';
 import { FileUpload } from '@/components/admin/FileUpload';
 import { supabase } from '@/lib/supabase';
+import { HOMEPAGE_MAX, homepageSlotAvailable, HOMEPAGE_LIMIT_MESSAGE } from '@/lib/homepage';
 import type { Achievement } from '@/lib/types';
-
-// Max items that may be flagged "Show on Homepage" per category
-export const HOMEPAGE_MAX = 2;
 
 export function AchievementsManager() {
   const [items, setItems] = useState<Achievement[]>([]);
@@ -41,12 +39,9 @@ export function AchievementsManager() {
   };
 
   const handleHomepageChange = (checked: boolean) => {
-    if (checked && !form.show_on_homepage) {
-      const selectedCount = items.filter(i => i.show_on_homepage && i.id !== editing?.id).length;
-      if (selectedCount >= HOMEPAGE_MAX) {
-        setFormError(`Only ${HOMEPAGE_MAX} items can be shown on the homepage for this category. Deselect one first.`);
-        return;
-      }
+    if (checked && !homepageSlotAvailable(items, editing?.id ?? null)) {
+      setFormError(HOMEPAGE_LIMIT_MESSAGE);
+      return;
     }
     setFormError('');
     setForm({ ...form, show_on_homepage: checked });
@@ -80,6 +75,7 @@ export function AchievementsManager() {
         <div>
           <h1 className="text-2xl font-bold text-white mb-1">Achievements Management</h1>
           <p className="text-slate-400 text-sm">Manage hackathon certificates, coding achievements, and open-source contributions.</p>
+          <p className="text-xs text-slate-500 mt-1">{items.length} record{items.length !== 1 ? 's' : ''} · {items.filter(i => i.show_on_homepage).length} on homepage</p>
         </div>
         <Button onClick={openCreate}><Plus size={16} /> Add Achievement</Button>
       </div>

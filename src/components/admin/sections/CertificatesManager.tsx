@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
-import { Plus, Pencil, Trash2, Loader2, Save, X, Search, FileText, Image as ImageIcon } from 'lucide-react';
-import { Input } from '@/components/ui/Form';
+import { Plus, Pencil, Trash2, Loader2, Save, X, Search, FileText, Image as ImageIcon, AlertCircle } from 'lucide-react';
+import { Input, Checkbox } from '@/components/ui/Form';
 import { Button } from '@/components/ui/Button';
 import { Modal } from '@/components/ui/Modal';
 import { ConfirmDialog } from '@/components/admin/ConfirmDialog';
 import { FileUpload } from '@/components/admin/FileUpload';
 import { supabase } from '@/lib/supabase';
+import { HOMEPAGE_MAX, homepageSlotAvailable, HOMEPAGE_LIMIT_MESSAGE } from '@/lib/homepage';
 import type { Certificate } from '@/lib/types';
 
 export function CertificatesManager() {
@@ -15,7 +16,8 @@ export function CertificatesManager() {
   const [creating, setCreating] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<Certificate | null>(null);
   const [search, setSearch] = useState('');
-  const [form, setForm] = useState({ title: '', organization: '', completion_date: '', file_url: '' as string | null, file_type: 'pdf' as 'pdf' | 'image', verification_url: '', category: 'Certifications', sort_order: 0 });
+  const [form, setForm] = useState({ title: '', organization: '', completion_date: '', file_url: '' as string | null, file_type: 'pdf' as 'pdf' | 'image', verification_url: '', category: 'Certifications', show_on_homepage: false, sort_order: 0 });
+  const [formError, setFormError] = useState('');
 
   const load = async () => {
     const { data } = await supabase.from('certificates').select('*').order('sort_order');
@@ -26,13 +28,24 @@ export function CertificatesManager() {
   useEffect(() => { load(); }, []);
 
   const openCreate = () => {
-    setForm({ title: '', organization: '', completion_date: '', file_url: null, file_type: 'pdf', verification_url: '', category: 'Certifications', sort_order: items.length + 1 });
+    setForm({ title: '', organization: '', completion_date: '', file_url: null, file_type: 'pdf', verification_url: '', category: 'Certifications', show_on_homepage: false, sort_order: items.length + 1 });
+    setFormError('');
     setCreating(true);
   };
 
   const openEdit = (c: Certificate) => {
-    setForm({ title: c.title, organization: c.organization, completion_date: c.completion_date, file_url: c.file_url, file_type: c.file_type, verification_url: c.verification_url ?? '', category: c.category, sort_order: c.sort_order });
+    setForm({ title: c.title, organization: c.organization, completion_date: c.completion_date, file_url: c.file_url, file_type: c.file_type, verification_url: c.verification_url ?? '', category: c.category, show_on_homepage: c.show_on_homepage, sort_order: c.sort_order });
+    setFormError('');
     setEditing(c);
+  };
+
+  const handleHomepageChange = (checked: boolean) => {
+    if (checked && !homepageSlotAvailable(items, editing?.id ?? null)) {
+      setFormError(HOMEPAGE_LIMIT_MESSAGE);
+      return;
+    }
+    setFormError('');
+    setForm({ ...form, show_on_homepage: checked });
   };
 
   const save = async () => {
@@ -65,6 +78,7 @@ export function CertificatesManager() {
         <div>
           <h1 className="text-2xl font-bold text-white mb-1">Certificates Management</h1>
           <p className="text-slate-400 text-sm">Upload and manage your certificates.</p>
+          <p className="text-xs text-slate-500 mt-1">{items.length} record{items.length !== 1 ? 's' : ''} · {items.filter(i => i.show_on_homepage).length} on homepage</p>
         </div>
         <Button onClick={openCreate}><Plus size={16} /> Add Certificate</Button>
       </div>
@@ -99,6 +113,17 @@ export function CertificatesManager() {
         <Input label="Completion Date" value={form.completion_date} onChange={e => setForm({ ...form, completion_date: e.target.value })} placeholder="e.g. June 2025 or 62%" />
         <Input label="Category" value={form.category} onChange={e => setForm({ ...form, category: e.target.value })} placeholder="e.g. Certifications" />
         <Input label="Verification URL" value={form.verification_url} onChange={e => setForm({ ...form, verification_url: e.target.value })} placeholder="https://..." />
+        <Checkbox
+          label="Show on Homepage"
+          checked={form.show_on_homepage}
+          onChange={handleHomepageChange}
+          hint={`Up to ${HOMEPAGE_MAX} certificates can be shown in the homepage Certifications box. Unselected certificates still appear in the full Certifications section.`}
+        />
+        {formError && (
+          <div className="flex items-center gap-2 p-3 rounded-xl bg-amber-600/15 text-amber-400 text-sm mb-4">
+            <AlertCircle size={16} /> {formError}
+          </div>
+        )}
         <div className="mb-4">
           <label className="block text-sm font-medium text-slate-300 mb-1.5">Certificate File</label>
           {form.file_url && <div className="mb-2 flex items-center gap-3"><a href={form.file_url} target="_blank" rel="noopener noreferrer" className="text-blue-400 text-sm hover:underline">View current</a><button onClick={() => setForm({ ...form, file_url: null })} className="text-red-400 text-sm hover:underline">Remove</button></div>}

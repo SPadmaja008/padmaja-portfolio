@@ -124,6 +124,17 @@ export function Hero({ profile, resumeUrl }: HeroProps) {
                 )}
               </div>
             </div>
+            {profile?.photo_url && (
+              <a
+                href={profile.photo_url}
+                download="Padmaja-Profile.jpg"
+                aria-label="Download profile photo"
+                title="Download photo"
+                className="doc-view absolute bottom-2 right-2 md:bottom-4 md:right-4 p-2.5 rounded-full shadow-lg"
+              >
+                <Download size={16} />
+              </a>
+            )}
           </div>
         </motion.div>
       </div>

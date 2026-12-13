@@ -17,7 +17,9 @@
   --text: #F8FAFC;
   --text-secondary: #B7C2D2;
   --text-muted: #7d8a9c;
-  --accent: #38BDF8;
+  --accent-base: #38BDF8;
+  --accent: var(--accent-base);
+  --accent-2: color-mix(in srgb, var(--accent-base) 65%, #ffffff);
   --border: #394354;
   --glass-bg: rgba(34, 43, 57, 0.55);
   --glass-border: rgba(57, 67, 84, 0.6);
@@ -36,7 +38,9 @@
   --text: #111111;
   --text-secondary: #222222;
   --text-muted: #444444;
-  --accent: #0284c7;
+  --accent-base: #0284c7;
+  --accent: var(--accent-base);
+  --accent-2: color-mix(in srgb, var(--accent-base) 65%, #ffffff);
   --border: #d5dce6;
   --glass-bg: rgba(255, 255, 255, 0.75);
   --glass-border: rgba(213, 220, 230, 0.9);
@@ -106,6 +110,10 @@
     color: var(--text);
   }
   .field::placeholder { color: var(--text-muted); }
+  .field:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 50%, transparent);
+  }
 
   /* Document cards: theme-aware background/border, readable title & description */
   .doc-card {
@@ -136,7 +144,7 @@
     cursor: not-allowed;
   }
   .gradient-text {
-    background-image: linear-gradient(to right, var(--accent), #818cf8);
+    background-image: linear-gradient(to right, var(--accent), var(--accent-2));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -159,6 +167,38 @@
   .transition-theme {
     transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
   }
+
+  /* Accent-colour overrides: the configurable accent (Admin → Settings, saved
+     as --accent-base) drives every element previously hardcoded to a blue or
+     indigo shade, in both themes. Derived tints use color-mix so any accent
+     hue keeps readable translucent backgrounds, rings, and borders. */
+  .text-blue-300, .text-blue-400, .text-blue-500,
+  .hover\:text-blue-300:hover, .hover\:text-blue-400:hover { color: var(--accent); }
+
+  .bg-blue-400, .bg-blue-600, .bg-sky-500 { background-color: var(--accent); }
+  .hover\:bg-blue-600:hover { background-color: color-mix(in srgb, var(--accent) 85%, #ffffff); }
+  .bg-blue-600\/10, .hover\:bg-blue-600\/10:hover { background-color: color-mix(in srgb, var(--accent) 10%, transparent); }
+  .bg-blue-600\/15 { background-color: color-mix(in srgb, var(--accent) 15%, transparent); }
+  .bg-blue-600\/20, .hover\:bg-blue-600\/20:hover,
+  .bg-indigo-600\/20, .bg-sky-500\/10 { background-color: color-mix(in srgb, var(--accent) 20%, transparent); }
+  .hover\:bg-blue-600\/30:hover { background-color: color-mix(in srgb, var(--accent) 30%, transparent); }
+
+  .border-blue-500 { border-color: var(--accent); }
+  .border-blue-500\/20 { border-color: color-mix(in srgb, var(--accent) 20%, transparent); }
+  .hover\:border-blue-500\/50:hover { border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
+
+  .focus\:ring-blue-500\/50:focus { --tw-ring-color: color-mix(in srgb, var(--accent) 50%, transparent); }
+
+  .from-blue-500, .from-blue-600, .from-sky-500, .from-indigo-500,
+  .hover\:from-blue-500:hover { --tw-gradient-from: var(--accent) var(--tw-gradient-from-position); }
+  .from-blue-500\/50 { --tw-gradient-from: color-mix(in srgb, var(--accent) 50%, transparent) var(--tw-gradient-from-position); }
+  .to-blue-500, .to-blue-600, .to-cyan-500, .to-sky-500, .to-indigo-500, .to-indigo-600,
+  .hover\:to-indigo-500:hover { --tw-gradient-to: var(--accent-2) var(--tw-gradient-to-position); }
+  .via-indigo-500\/50 { --tw-gradient-stops: var(--tw-gradient-from), color-mix(in srgb, var(--accent) 50%, transparent) var(--tw-gradient-via-position), var(--tw-gradient-to); }
+
+  .shadow-blue-600\/25 { --tw-shadow-color: color-mix(in srgb, var(--accent) 25%, transparent); --tw-shadow: var(--tw-shadow-colored); }
+
+  .accent-blue-500 { accent-color: var(--accent); }
 }
 
 ::-webkit-scrollbar {
